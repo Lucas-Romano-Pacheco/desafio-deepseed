@@ -9,16 +9,22 @@ python classificar.py        # Windows: py classificar.py
 ```
 
 O programa lê o `propostas.json` da mesma pasta, usa só a biblioteca padrão do Python 3 e não chama IA.
-Para testar outro arquivo: `python classificar.py testes/teste_limites.json`.
-
-## Resultado
+Para rodar os testes embutidos (8 casos, com esperado e obtido): `python classi## Resultado
 
 ```
 Propostas aprovadas (em ordem):
-  1. A | custo R$ 2.400,00 | prazo 4 dias uteis | 60 pessoas
-  2. B | custo R$ 2.500,00 | prazo 3 dias uteis | 60 pessoas
-  3. F | custo R$ 3.000,00 | prazo 5 dias uteis | 50 pessoas
-  4. G | custo R$ 0,00 | prazo 5 dias uteis | 20 pessoas
+  1. A | custo R$ 2.400,00 | prazo 4 dias úteis | 60 pessoas
+  2. B | custo R$ 2.500,00 | prazo 3 dias úteis | 60 pessoas
+  3. F | custo R$ 3.000,00 | prazo 5 dias úteis | 50 pessoas
+  4. G | custo R$ 0,00 | prazo 5 dias úteis | 20 pessoas
+
+Propostas fora da classificação:
+  C: custo de R$ 3.100,00 acima do limite de R$ 3.000,00
+  D: falta dado: prazo de entrega não informado
+  E: prazo de 6 dias úteis acima do limite de 5
+```
+
+zo 5 dias uteis | 20 pessoas
 
 Propostas fora da classificacao:
   C: custo R$ 3.100,00 acima do limite de R$ 3.000,00

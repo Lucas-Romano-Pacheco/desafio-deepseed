@@ -1,23 +1,51 @@
-== Teste 1: propostas.json real
+== Teste 1: python classificar.py
 Propostas aprovadas (em ordem):
-  1. A | custo R$ 2.400,00 | prazo 4 dias uteis | 60 pessoas
-  2. B | custo R$ 2.500,00 | prazo 3 dias uteis | 60 pessoas
-  3. F | custo R$ 3.000,00 | prazo 5 dias uteis | 50 pessoas
-  4. G | custo R$ 0,00 | prazo 5 dias uteis | 20 pessoas
+  1. A | custo R$ 2.400,00 | prazo 4 dias úteis | 60 pessoas
+  2. B | custo R$ 2.500,00 | prazo 3 dias úteis | 60 pessoas
+  3. F | custo R$ 3.000,00 | prazo 5 dias úteis | 50 pessoas
+  4. G | custo R$ 0,00 | prazo 5 dias úteis | 20 pessoas
 
-Propostas fora da classificacao:
-  C: custo R$ 3.100,00 acima do limite de R$ 3.000,00
-  D: falta dado: prazo de entrega nao informado
-  E: prazo de 6 dias uteis acima do limite de 5
+Propostas fora da classificação:
+  C: custo de R$ 3.100,00 acima do limite de R$ 3.000,00
+  D: falta dado: prazo de entrega não informado
+  E: prazo de 6 dias úteis acima do limite de 5
 
-== Teste 2: limites, zero, null e desempates
+== Teste 2: python classificar.py --testar
+[OK] Dados reais do desafio (propostas.json)
+    esperado: aprovadas: A, B, F, G | fora: C, D, E
+    obtido:   aprovadas: A, B, F, G | fora: C, D, E
+[OK] Limites exatos valem: R$ 3.000 e 5 dias aprovam
+    esperado: aprovadas: X | fora: nenhuma
+    obtido:   aprovadas: X | fora: nenhuma
+[OK] Um real ou um dia acima do limite reprova
+    esperado: aprovadas: nenhuma | fora: X, Y
+    obtido:   aprovadas: nenhuma | fora: X, Y
+[OK] Zero é valor: custo 0 e prazo 0 aprovam
+    esperado: aprovadas: X | fora: nenhuma
+    obtido:   aprovadas: X | fora: nenhuma
+[OK] null em qualquer campo tira a proposta
+    esperado: aprovadas: nenhuma | fora: X, Y, Z
+    obtido:   aprovadas: nenhuma | fora: X, Y, Z
+[OK] Desempate: mais pessoas, depois menor custo, depois código
+    esperado: aprovadas: D, A, B, C | fora: nenhuma
+    obtido:   aprovadas: D, A, B, C | fora: nenhuma
+[OK] Código repetido é recusado
+    esperado: erro
+    obtido:   erro: o código "X" aparece mais de uma vez.
+[OK] Número entre aspas é recusado
+    esperado: erro
+    obtido:   erro: a proposta X tem "custo_reais" = "2400"; o valor deve ser um número maior ou igual a zero, sem aspas, ou null.
+
+8 de 8 testes passaram.
+
+== Extra: python classificar.py testes/teste_limites.json
 Propostas aprovadas (em ordem):
-  1. M | custo R$ 0,00 | prazo 3 dias uteis | 40 pessoas
-  2. S | custo R$ 0,00 | prazo 0 dias uteis | 40 pessoas
-  3. P | custo R$ 3.000,00 | prazo 5 dias uteis | 40 pessoas
+  1. M | custo R$ 0,00 | prazo 3 dias úteis | 40 pessoas
+  2. S | custo R$ 0,00 | prazo 0 dias úteis | 40 pessoas
+  3. P | custo R$ 3.000,00 | prazo 5 dias úteis | 40 pessoas
 
-Propostas fora da classificacao:
-  Q: custo R$ 3.001,00 acima do limite de R$ 3.000,00
-  R: prazo de 6 dias uteis acima do limite de 5
-  T: falta dado: custo nao informado
-  U: custo R$ 5.000,00 acima do limite de R$ 3.000,00; prazo de 9 dias uteis acima do limite de 5
+Propostas fora da classificação:
+  Q: custo de R$ 3.001,00 acima do limite de R$ 3.000,00
+  R: prazo de 6 dias úteis acima do limite de 5
+  T: falta dado: custo não informado
+  U: custo de R$ 5.000,00 acima do limite de R$ 3.000,00; prazo de 9 dias úteis acima do limite de 5

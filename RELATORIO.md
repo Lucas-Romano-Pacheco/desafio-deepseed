@@ -55,12 +55,14 @@ O programa segue estes passos:
 3. **Ordena as aprovadas por uma chave única.** A chave é (pessoas decrescente, custo crescente, código crescente), que reproduz a regra de desempate em uma linha.
 4. **Imprime as aprovadas e depois as que ficaram fora.** Cada aprovada mostra código, custo, prazo e pessoas. Cada reprovada mostra o motivo.
 
-Os limites ficam em constantes no início do arquivo, para facilitar uma mudança de regra. O programa também aceita outro arquivo JSON como argumento, o que permitiu testar casos extras sem mexer nos dados reais.
+Os limites ficam em constantes no início do arquivo, para facilitar uma mudança de regra. Antes de classificar, o programa valida o JSON. Se o arquivo estiver ausente, malformado, com campo faltando, com número entre aspas ou com código repetido, ele mostra uma mensagem de erro em português em vez de um erro do Python.
 
-| Teste | Entrada | Esperado | Obtido |
+Os testes ficam dentro do próprio programa e rodam com `python classificar.py --testar`. Assim o avaliador consegue repeti-los só com os três arquivos do zip.
+
+| Teste | Comando | Esperado | Obtido |
 | --- | --- | --- | --- |
-| 1 | `propostas.json` real | Aprovadas A, B, F, G. Fora: C por custo, D por prazo null, E por prazo | Igual ao esperado |
-| 2 | Arquivo com casos de borda: custo 3000 e prazo 5 exatos, custo 3001, prazo 6, custo e prazo zero, custo null, empate em pessoas e em custo | Aprovadas M, S, P (empate em custo 0 resolvido pela ordem alfabética). Fora: Q por custo, R por prazo, T por custo null, U pelos dois limites | Igual ao esperado |
+| 1 | `python classificar.py` | Aprovadas A, B, F, G. Fora: C por custo, D por prazo null, E por prazo | Igual ao esperado |
+| 2 | `python classificar.py --testar` | Os 8 casos passam: dados reais, limites exatos, um real ou um dia acima, zero como valor, null em cada campo, os três níveis de desempate, código repetido e número entre aspas | 8 de 8 passaram |
 
 O teste 2 existe porque os dados reais não cobrem todos os casos das regras, como um empate em pessoas e custo ao mesmo tempo.
 

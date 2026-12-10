@@ -74,42 +74,57 @@ Observações:
 
 4. TESTES DO PROGRAMA
 ---------------------
-Teste 1 - Dados reais (python classificar.py)
+Teste 1 - Dados reais: python classificar.py
   Esperado: aprovadas A, B, F, G, nessa ordem (A e B empatam em 60 pessoas
             e A é mais barata). Fora: C por custo de R$ 3.100, D por prazo
             não informado, E por prazo de 6 dias úteis.
   Obtido:
     Propostas aprovadas (em ordem):
-      1. A | custo R$ 2.400,00 | prazo 4 dias uteis | 60 pessoas
-      2. B | custo R$ 2.500,00 | prazo 3 dias uteis | 60 pessoas
-      3. F | custo R$ 3.000,00 | prazo 5 dias uteis | 50 pessoas
-      4. G | custo R$ 0,00 | prazo 5 dias uteis | 20 pessoas
-    
-    Propostas fora da classificacao:
-      C: custo R$ 3.100,00 acima do limite de R$ 3.000,00
-      D: falta dado: prazo de entrega nao informado
-      E: prazo de 6 dias uteis acima do limite de 5
+      1. A | custo R$ 2.400,00 | prazo 4 dias úteis | 60 pessoas
+      2. B | custo R$ 2.500,00 | prazo 3 dias úteis | 60 pessoas
+      3. F | custo R$ 3.000,00 | prazo 5 dias úteis | 50 pessoas
+      4. G | custo R$ 0,00 | prazo 5 dias úteis | 20 pessoas
+
+    Propostas fora da classificação:
+      C: custo de R$ 3.100,00 acima do limite de R$ 3.000,00
+      D: falta dado: prazo de entrega não informado
+      E: prazo de 6 dias úteis acima do limite de 5
   Resultado: igual ao esperado.
 
-Teste 2 - Casos de borda (python classificar.py testes/teste_limites.json)
-  Entrada: P (R$ 3.000, 5 dias, 40 pessoas), Q (R$ 3.001), R (6 dias),
-           S (custo 0, prazo 0, 40 pessoas), T (custo null),
-           M (custo 0, 3 dias, 40 pessoas), U (R$ 5.000 e 9 dias).
-  Esperado: aprovadas M, S, P. As três têm 40 pessoas; M e S empatam também
-            no custo 0, então vale a ordem alfabética; P entra porque
-            R$ 3.000 e 5 dias valem. Fora: Q por custo, R por prazo,
-            T por falta de custo, U pelos dois limites.
+Teste 2 - Testes embutidos: python classificar.py --testar
+  Qualquer pessoa pode repetir este teste só com os arquivos do zip.
+  São 8 casos: os dados reais, os limites exatos (R$ 3.000 e 5 dias valem),
+  um real ou um dia acima do limite, zero como valor, null em cada campo,
+  os três níveis de desempate e dois JSONs inválidos (código repetido e
+  número entre aspas), que devem ser recusados com mensagem clara.
+  Esperado: os 8 casos passam.
   Obtido:
-    Propostas aprovadas (em ordem):
-      1. M | custo R$ 0,00 | prazo 3 dias uteis | 40 pessoas
-      2. S | custo R$ 0,00 | prazo 0 dias uteis | 40 pessoas
-      3. P | custo R$ 3.000,00 | prazo 5 dias uteis | 40 pessoas
-    
-    Propostas fora da classificacao:
-      Q: custo R$ 3.001,00 acima do limite de R$ 3.000,00
-      R: prazo de 6 dias uteis acima do limite de 5
-      T: falta dado: custo nao informado
-      U: custo R$ 5.000,00 acima do limite de R$ 3.000,00; prazo de 9 dias uteis acima do limite de 5
+    [OK] Dados reais do desafio (propostas.json)
+        esperado: aprovadas: A, B, F, G | fora: C, D, E
+        obtido:   aprovadas: A, B, F, G | fora: C, D, E
+    [OK] Limites exatos valem: R$ 3.000 e 5 dias aprovam
+        esperado: aprovadas: X | fora: nenhuma
+        obtido:   aprovadas: X | fora: nenhuma
+    [OK] Um real ou um dia acima do limite reprova
+        esperado: aprovadas: nenhuma | fora: X, Y
+        obtido:   aprovadas: nenhuma | fora: X, Y
+    [OK] Zero é valor: custo 0 e prazo 0 aprovam
+        esperado: aprovadas: X | fora: nenhuma
+        obtido:   aprovadas: X | fora: nenhuma
+    [OK] null em qualquer campo tira a proposta
+        esperado: aprovadas: nenhuma | fora: X, Y, Z
+        obtido:   aprovadas: nenhuma | fora: X, Y, Z
+    [OK] Desempate: mais pessoas, depois menor custo, depois código
+        esperado: aprovadas: D, A, B, C | fora: nenhuma
+        obtido:   aprovadas: D, A, B, C | fora: nenhuma
+    [OK] Código repetido é recusado
+        esperado: erro
+        obtido:   erro: o código "X" aparece mais de uma vez.
+    [OK] Número entre aspas é recusado
+        esperado: erro
+        obtido:   erro: a proposta X tem "custo_reais" = "2400"; o valor deve ser um número maior ou igual a zero, sem aspas, ou null.
+
+    8 de 8 testes passaram.
   Resultado: igual ao esperado.
 
 
