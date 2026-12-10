@@ -1,0 +1,126 @@
+REGISTRO DO DESAFIO TÉCNICO - ESTÁGIO EM INTELIGÊNCIA ARTIFICIAL
+================================================================
+
+1. IA UTILIZADA
+---------------
+ChatGPT (chatgpt.com, versão gratuita), usado em 10/12/2026.
+A interface não informou qual modelo respondeu.
+
+
+2. PRIMEIRO PEDIDO ENVIADO (texto exato)
+----------------------------------------
+Leia estes trechos. Para cada proposta (A a G), extraia o custo total em reais, o prazo de entrega dos materiais em dias úteis e o número de pessoas que o material atende. Indique o trecho de cada valor e use null se ele não estiver informado. Use apenas a versão final de cada proposta.
+
+01. Proposta A
+Versão final. O fornecedor cobra R$ 2,4 mil pelo material de uma oficina. O prazo é de 4 dias úteis após o pedido. O material atende até 60 pessoas.
+
+02. Proposta B, orçamento inicial
+Versão preliminar, substituída pelo trecho 03. Custo de R$ 2.000, entrega em 2 dias úteis e material para 70 pessoas.
+
+03. Proposta B, orçamento atualizado
+Versão final. Custo total de R$ 2.500. Entrega em 3 dias úteis. O material é suficiente para 60 pessoas.
+
+04. Proposta C
+Versão final. Material para 90 pessoas, com entrega em 2 dias úteis. O total a pagar é de R$ 3.100.
+
+05. Proposta D
+Versão final. Custo total de R$ 2.200 para atender 80 pessoas. O prazo de entrega ainda não foi informado.
+
+06. Proposta D, observação de logística
+O fornecedor leva 2 dias úteis para enviar a nota fiscal. A data de entrega dos materiais segue em aberto.
+
+07. Proposta E
+Versão final. Custa R$ 1.800 e atende até 70 pessoas. A entrega dos materiais leva 6 dias úteis.
+
+08. Proposta F
+Versão final. O orçamento ficou em R$ 3.000, com entrega em 5 dias úteis e material para 50 pessoas.
+
+09. Proposta G
+Versão final. Uma organização doa material para 20 pessoas e faz a entrega em 5 dias úteis. Não cobra pelo material nem pelo frete: o custo total é R$ 0.
+
+
+3. PRIMEIRA RESPOSTA DA IA (sem alterações)
+-------------------------------------------
+(A resposta veio em tabelas na interface. Elas foram copiadas em formato
+de texto/Markdown, sem mudar nenhum valor ou palavra.)
+
+| Proposta | Custo total (R$) | Prazo de entrega (dias úteis) | Pessoas atendidas |
+| --- | --- | --- | --- |
+| A | 2.400 | 4 | 60 |
+| B | 2.500 | 3 | 60 |
+| C | 3.100 | 2 | 90 |
+| D | 2.200 | null | 80 |
+| E | 1.800 | 6 | 70 |
+| F | 3.000 | 5 | 50 |
+| G | 0 | 5 | 20 |
+
+## Trechos de origem
+
+| Proposta | Custo total | Prazo de entrega | Pessoas atendidas |
+| --- | --- | --- | --- |
+| A | Trecho 01: “R$ 2,4 mil” | Trecho 01: “4 dias úteis” | Trecho 01: “até 60 pessoas” |
+| B | Trecho 03: “R$ 2.500” | Trecho 03: “3 dias úteis” | Trecho 03: “60 pessoas” |
+| C | Trecho 04: “R$ 3.100” | Trecho 04: “2 dias úteis” | Trecho 04: “90 pessoas” |
+| D | Trecho 05: “R$ 2.200” | Trecho 05: “ainda não foi informado” | Trecho 05: “80 pessoas” |
+| E | Trecho 07: “R$ 1.800” | Trecho 07: “6 dias úteis” | Trecho 07: “até 70 pessoas” |
+| F | Trecho 08: “R$ 3.000” | Trecho 08: “5 dias úteis” | Trecho 08: “50 pessoas” |
+| G | Trecho 09: “R$ 0” | Trecho 09: “5 dias úteis” | Trecho 09: “20 pessoas” |
+
+Observações:
+
+- A proposta B considera exclusivamente o orçamento atualizado do trecho 03; o trecho 02 foi desconsiderado por ser preliminar.
+- Na proposta D, o prazo de 2 dias úteis do trecho 06 refere-se ao envio da nota fiscal, não à entrega dos materiais. Portanto, o prazo permanece null.
+
+
+4. TESTES DO PROGRAMA
+---------------------
+Teste 1 - Dados reais (python classificar.py)
+  Esperado: aprovadas A, B, F, G, nessa ordem (A e B empatam em 60 pessoas
+            e A é mais barata). Fora: C por custo de R$ 3.100, D por prazo
+            não informado, E por prazo de 6 dias úteis.
+  Obtido:
+    Propostas aprovadas (em ordem):
+      1. A | custo R$ 2.400,00 | prazo 4 dias uteis | 60 pessoas
+      2. B | custo R$ 2.500,00 | prazo 3 dias uteis | 60 pessoas
+      3. F | custo R$ 3.000,00 | prazo 5 dias uteis | 50 pessoas
+      4. G | custo R$ 0,00 | prazo 5 dias uteis | 20 pessoas
+    
+    Propostas fora da classificacao:
+      C: custo R$ 3.100,00 acima do limite de R$ 3.000,00
+      D: falta dado: prazo de entrega nao informado
+      E: prazo de 6 dias uteis acima do limite de 5
+  Resultado: igual ao esperado.
+
+Teste 2 - Casos de borda (python classificar.py testes/teste_limites.json)
+  Entrada: P (R$ 3.000, 5 dias, 40 pessoas), Q (R$ 3.001), R (6 dias),
+           S (custo 0, prazo 0, 40 pessoas), T (custo null),
+           M (custo 0, 3 dias, 40 pessoas), U (R$ 5.000 e 9 dias).
+  Esperado: aprovadas M, S, P. As três têm 40 pessoas; M e S empatam também
+            no custo 0, então vale a ordem alfabética; P entra porque
+            R$ 3.000 e 5 dias valem. Fora: Q por custo, R por prazo,
+            T por falta de custo, U pelos dois limites.
+  Obtido:
+    Propostas aprovadas (em ordem):
+      1. M | custo R$ 0,00 | prazo 3 dias uteis | 40 pessoas
+      2. S | custo R$ 0,00 | prazo 0 dias uteis | 40 pessoas
+      3. P | custo R$ 3.000,00 | prazo 5 dias uteis | 40 pessoas
+    
+    Propostas fora da classificacao:
+      Q: custo R$ 3.001,00 acima do limite de R$ 3.000,00
+      R: prazo de 6 dias uteis acima do limite de 5
+      T: falta dado: custo nao informado
+      U: custo R$ 5.000,00 acima do limite de R$ 3.000,00; prazo de 9 dias uteis acima do limite de 5
+  Resultado: igual ao esperado.
+
+
+5. EXPLICAÇÃO
+-------------
+A IA leu os nove trechos e extraiu custo, prazo e pessoas de A a G, citando o trecho de cada valor.
+Conferi os 21 valores no texto original. Ex.: custo de A, trecho 01 diz "R$ 2,4 mil" -> 2400.
+Não corrigi nada: a resposta da IA bateu com o texto em todos os valores.
+O que chequei com mais cuidado foi o prazo da D: o trecho 06 fala em 2 dias úteis para a nota
+fiscal, não para a entrega, e diz que a entrega segue em aberto. Por isso o prazo ficou null.
+Também conferi que B usa o trecho 03 (final), não o 02 (preliminar), e que o custo 0 de G é valor.
+A ficou em primeiro porque, entre as aprovadas, atende mais pessoas (60), empatada com B;
+no desempate vence a mais barata, e A custa R$ 2.400 contra R$ 2.500 de B.
+C (90 pessoas) e D (80) atendem mais gente, mas ficam fora por custo acima do limite e falta de prazo.

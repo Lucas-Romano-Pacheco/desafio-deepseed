@@ -1,0 +1,23 @@
+== Teste 1: propostas.json real
+Propostas aprovadas (em ordem):
+  1. A | custo R$ 2.400,00 | prazo 4 dias uteis | 60 pessoas
+  2. B | custo R$ 2.500,00 | prazo 3 dias uteis | 60 pessoas
+  3. F | custo R$ 3.000,00 | prazo 5 dias uteis | 50 pessoas
+  4. G | custo R$ 0,00 | prazo 5 dias uteis | 20 pessoas
+
+Propostas fora da classificacao:
+  C: custo R$ 3.100,00 acima do limite de R$ 3.000,00
+  D: falta dado: prazo de entrega nao informado
+  E: prazo de 6 dias uteis acima do limite de 5
+
+== Teste 2: limites, zero, null e desempates
+Propostas aprovadas (em ordem):
+  1. M | custo R$ 0,00 | prazo 3 dias uteis | 40 pessoas
+  2. S | custo R$ 0,00 | prazo 0 dias uteis | 40 pessoas
+  3. P | custo R$ 3.000,00 | prazo 5 dias uteis | 40 pessoas
+
+Propostas fora da classificacao:
+  Q: custo R$ 3.001,00 acima do limite de R$ 3.000,00
+  R: prazo de 6 dias uteis acima do limite de 5
+  T: falta dado: custo nao informado
+  U: custo R$ 5.000,00 acima do limite de R$ 3.000,00; prazo de 9 dias uteis acima do limite de 5

@@ -1,0 +1,10 @@
+Teste 1 (propostas.json real)
+  Esperado: aprovadas A, B, F, G nessa ordem (A e B empatam em 60 pessoas, A é mais barata).
+            Fora: C por custo R$ 3.100, D por prazo não informado, E por prazo de 6 dias.
+  Obtido: igual ao esperado.
+
+Teste 2 (teste_limites.json: limites exatos, zero, null e empates)
+  Esperado: aprovadas M, S, P (40 pessoas cada; M e S empatam em custo 0, então ordem alfabética;
+            P custa R$ 3.000 e prazo 5, que valem). S com prazo 0 conta como valor.
+            Fora: Q (R$ 3.001), R (6 dias), T (custo null), U (custo e prazo acima).
+  Obtido: igual ao esperado.

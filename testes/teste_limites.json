@@ -1,0 +1,9 @@
+[
+  {"id": "P", "custo_reais": 3000, "prazo_dias_uteis": 5, "pessoas": 40, "fontes": {}},
+  {"id": "Q", "custo_reais": 3001, "prazo_dias_uteis": 5, "pessoas": 99, "fontes": {}},
+  {"id": "R", "custo_reais": 1000, "prazo_dias_uteis": 6, "pessoas": 99, "fontes": {}},
+  {"id": "S", "custo_reais": 0, "prazo_dias_uteis": 0, "pessoas": 40, "fontes": {}},
+  {"id": "T", "custo_reais": null, "prazo_dias_uteis": 1, "pessoas": 99, "fontes": {}},
+  {"id": "M", "custo_reais": 0, "prazo_dias_uteis": 3, "pessoas": 40, "fontes": {}},
+  {"id": "U", "custo_reais": 5000, "prazo_dias_uteis": 9, "pessoas": 10, "fontes": {}}
+]

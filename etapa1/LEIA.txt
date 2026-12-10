@@ -1,0 +1,3 @@
+IA usada: ChatGPT (chatgpt.com, uso gratuito sem login; a interface não mostrou o nome do modelo).
+Data: 10/12/2026. Pedido enviado: pedido.txt (texto exato). Resposta: resposta_crua.md,
+copiada da página sem edição (tabelas convertidas para Markdown só na formatação; nenhum valor alterado).
