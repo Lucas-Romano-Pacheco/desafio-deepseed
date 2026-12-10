@@ -1,6 +1,10 @@
 # Desafio técnico DeepSeed: Estágio em Inteligência Artificial
 
-Solução do desafio de classificação das propostas A a G.
+Solução do desafio de classificação das propostas A a G, feita por Lucas Romano Pacheco.
+
+**Para entender cada passo e o motivo de cada decisão, leia o [RELATORIO.md](RELATORIO.md).**
+
+Resumo: usei IA para extrair os dados dos textos, conferi os 21 valores no texto original, salvei o resultado em `propostas.json` e escrevi o `classificar.py`, que aplica as regras sem chamar IA. Aprovadas, em ordem: A, B, F e G.
 
 ## Como rodar
 
