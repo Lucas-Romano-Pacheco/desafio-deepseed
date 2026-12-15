@@ -1,21 +1,20 @@
-# Desafio técnico DeepSeed: Estágio em Inteligência Artificial
+# Classificação de propostas: Desafio técnico DeepSeed
 
-Solução do desafio de classificação das propostas A a G, feita por Lucas Romano Pacheco.
+[![Testes](https://github.com/Lucas-Romano-Pacheco/desafio-deepseed/actions/workflows/testes.yml/badge.svg)](https://github.com/Lucas-Romano-Pacheco/desafio-deepseed/actions/workflows/testes.yml)
+![Python 3](https://img.shields.io/badge/python-3.10%20%7C%203.12%20%7C%203.13-blue)
+![Sem dependências](https://img.shields.io/badge/depend%C3%AAncias-nenhuma-brightgreen)
 
-**Para entender cada passo e o motivo de cada decisão, leia o [RELATORIO.md](RELATORIO.md).**
+Solução do desafio técnico da DeepSeed para a vaga de **Estágio em Inteligência Artificial**, por **Lucas Romano Pacheco**.
 
-Resumo: usei IA para extrair os dados dos textos, conferi os 21 valores no texto original, salvei o resultado em `propostas.json` e escrevi o `classificar.py`, que aplica as regras sem chamar IA. Aprovadas, em ordem: A, B, F e G.
+O desafio pede três coisas: usar uma IA para extrair dados de sete propostas escritas em texto livre, conferir cada valor contra o texto original e escrever um programa em Python, **sem IA**, que aplica as regras de aprovação e ordenação.
 
-## Como rodar
+> 📄 O passo a passo completo, com o motivo de cada decisão, está no **[RELATORIO.md](RELATORIO.md)**.
 
-```
-python classificar.py        # Windows: py classificar.py
-```
+## Resultado
 
-O programa lê o `propostas.json` da mesma pasta, usa só a biblioteca padrão do Python 3 e não chama IA.
-Para rodar os testes embutidos (8 casos, com esperado e obtido): `python classi## Resultado
+Quatro das sete propostas são aprovadas, nesta ordem: **A, B, F e G**.
 
-```
+```text
 Propostas aprovadas (em ordem):
   1. A | custo R$ 2.400,00 | prazo 4 dias úteis | 60 pessoas
   2. B | custo R$ 2.500,00 | prazo 3 dias úteis | 60 pessoas
@@ -28,21 +27,65 @@ Propostas fora da classificação:
   E: prazo de 6 dias úteis acima do limite de 5
 ```
 
-zo 5 dias uteis | 20 pessoas
+## Como executar
 
-Propostas fora da classificacao:
-  C: custo R$ 3.100,00 acima do limite de R$ 3.000,00
-  D: falta dado: prazo de entrega nao informado
-  E: prazo de 6 dias uteis acima do limite de 5
+Requer apenas Python 3, sem dependências externas.
+
+```bash
+python classificar.py                            # classifica o propostas.json da pasta
+python classificar.py --testar                   # roda os 8 testes embutidos
+python classificar.py testes/teste_limites.json  # classifica outro arquivo
 ```
 
-## Arquivos
+No Windows, troque `python` por `py` se necessário.
 
-| Arquivo | Conteúdo |
-| --- | --- |
-| `propostas.json` | Os sete registros conferidos, com a fonte (trecho) de cada valor |
-| `classificar.py` | Programa que aplica as regras e imprime aprovadas e reprovadas com motivo |
-| `registro.txt` | IA usada, primeiro pedido, primeira resposta sem alterações, testes e explicação |
-| `RELATORIO.md` | Explicação detalhada de cada etapa e do motivo de cada decisão |
-| `etapa1/` | Pedido enviado à IA e resposta crua, em arquivos separados |
-| `testes/` | Arquivo de casos de borda, esperado e resultados obtidos |
+## Como funciona
+
+| Etapa | O que foi feito | Onde está |
+| --- | --- | --- |
+| 1. Extração com IA | Os trechos 01 a 09 foram enviados ao ChatGPT pedindo custo, prazo de entrega, pessoas, trecho de origem de cada valor e `null` para o que faltasse | [`etapa1/`](etapa1/) |
+| 2. Conferência | Os 21 valores foram conferidos um a um no texto original e gravados como números, com a fonte de cada um | [`propostas.json`](propostas.json) |
+| 3. Classificação | Programa determinístico que valida o JSON, aplica as regras e explica cada reprovação | [`classificar.py`](classificar.py) |
+
+Regras aplicadas pelo programa:
+
+- Campo `null` tira a proposta da classificação por falta de dado. **Zero é valor**, não dado faltante.
+- Aprovada se **custo ≤ R$ 3.000** e **prazo ≤ 5 dias úteis** (os limites exatos valem).
+- Aprovadas ordenadas por **pessoas (desc)**, depois **custo (asc)**, depois **código (asc)**.
+
+Os dois pontos que exigiram mais cuidado na leitura:
+
+- **Proposta B:** o trecho 02 é uma versão preliminar, então só o trecho 03 foi usado.
+- **Proposta D:** o trecho 06 fala em 2 dias úteis para a *nota fiscal*, não para a entrega. O prazo de entrega continua sem informação, então fica `null` e a proposta sai da classificação.
+
+## Testes
+
+O programa traz 8 testes embutidos (`python classificar.py --testar`) que cobrem os dados reais, os limites exatos, valores um acima do limite, zero como valor, `null` em cada campo, os três níveis de desempate e a recusa de JSON inválido (código repetido e número entre aspas).
+
+Os testes também rodam automaticamente no GitHub Actions a cada push, em Python 3.10, 3.12 e 3.13. O esperado e o obtido de cada execução estão em [`testes/`](testes/).
+
+## Estrutura do repositório
+
+```text
+.
+├── classificar.py          # programa de classificação (Python 3, sem IA)
+├── propostas.json          # os 7 registros conferidos, com a fonte de cada valor
+├── registro.txt            # IA usada, primeiro pedido, primeira resposta crua e testes
+├── RELATORIO.md            # explicação detalhada de cada etapa e decisão
+├── etapa1/
+│   ├── pedido.txt          # pedido exato enviado à IA
+│   ├── resposta_crua.md    # primeira resposta da IA, sem edição
+│   └── LEIA.txt            # contexto da chamada (IA, data, formato)
+└── testes/
+    ├── teste_limites.json  # casos de borda extras
+    ├── esperado.txt        # resultado esperado de cada teste
+    └── resultados.txt      # saída real das execuções
+```
+
+## Uso de IA
+
+A IA foi usada na extração dos dados (Etapa 1) e como apoio na escrita do código, como o desafio permite. Todos os valores foram conferidos manualmente e a lógica do programa foi revisada contra as regras. O `classificar.py` não faz nenhuma chamada a IA.
+
+## Autor
+
+**Lucas Romano Pacheco** · [GitHub](https://github.com/Lucas-Romano-Pacheco)

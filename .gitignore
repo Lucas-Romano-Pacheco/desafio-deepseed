@@ -1,2 +1,14 @@
+# Pacote de entrega (enviado por e-mail, não versionado)
 *.zip
+
+# Python
 __pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editores e sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
