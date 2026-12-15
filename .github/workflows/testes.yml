@@ -16,8 +16,8 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Classificar propostas.json
-        run: python classificar.py
+        run: python resposta/classificar.py
       - name: Testes embutidos
-        run: python classificar.py --testar
+        run: python resposta/classificar.py --testar
       - name: Casos de borda extras
-        run: python classificar.py testes/teste_limites.json
+        run: python resposta/classificar.py testes/teste_limites.json

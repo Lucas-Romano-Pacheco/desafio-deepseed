@@ -8,6 +8,8 @@ Solução do desafio técnico da DeepSeed para a vaga de **Estágio em Inteligê
 
 O desafio pede três coisas: usar uma IA para extrair dados de sete propostas escritas em texto livre, conferir cada valor contra o texto original e escrever um programa em Python, **sem IA**, que aplica as regras de aprovação e ordenação.
 
+> ✅ **Avaliador:** os três arquivos da entrega (`propostas.json`, `classificar.py` e `registro.txt`) estão na pasta **[resposta/](resposta/)**, com um resumo do resultado.
+>
 > 📄 O passo a passo completo, com o motivo de cada decisão, está no **[RELATORIO.md](RELATORIO.md)**.
 
 ## Resultado
@@ -32,9 +34,9 @@ Propostas fora da classificação:
 Requer apenas Python 3, sem dependências externas.
 
 ```bash
-python classificar.py                            # classifica o propostas.json da pasta
-python classificar.py --testar                   # roda os 8 testes embutidos
-python classificar.py testes/teste_limites.json  # classifica outro arquivo
+python resposta/classificar.py                            # classifica o resposta/propostas.json
+python resposta/classificar.py --testar                   # roda os 8 testes embutidos
+python resposta/classificar.py testes/teste_limites.json  # classifica outro arquivo
 ```
 
 No Windows, troque `python` por `py` se necessário.
@@ -44,8 +46,8 @@ No Windows, troque `python` por `py` se necessário.
 | Etapa | O que foi feito | Onde está |
 | --- | --- | --- |
 | 1. Extração com IA | Os trechos 01 a 09 foram enviados ao ChatGPT pedindo custo, prazo de entrega, pessoas, trecho de origem de cada valor e `null` para o que faltasse | [`etapa1/`](etapa1/) |
-| 2. Conferência | Os 21 valores foram conferidos um a um no texto original e gravados como números, com a fonte de cada um | [`propostas.json`](propostas.json) |
-| 3. Classificação | Programa determinístico que valida o JSON, aplica as regras e explica cada reprovação | [`classificar.py`](classificar.py) |
+| 2. Conferência | Os 21 valores foram conferidos um a um no texto original e gravados como números, com a fonte de cada um | [`resposta/propostas.json`](resposta/propostas.json) |
+| 3. Classificação | Programa determinístico que valida o JSON, aplica as regras e explica cada reprovação | [`resposta/classificar.py`](resposta/classificar.py) |
 
 Regras aplicadas pelo programa:
 
@@ -60,7 +62,7 @@ Os dois pontos que exigiram mais cuidado na leitura:
 
 ## Testes
 
-O programa traz 8 testes embutidos (`python classificar.py --testar`) que cobrem os dados reais, os limites exatos, valores um acima do limite, zero como valor, `null` em cada campo, os três níveis de desempate e a recusa de JSON inválido (código repetido e número entre aspas).
+O programa traz 8 testes embutidos (`python resposta/classificar.py --testar`) que cobrem os dados reais, os limites exatos, valores um acima do limite, zero como valor, `null` em cada campo, os três níveis de desempate e a recusa de JSON inválido (código repetido e número entre aspas).
 
 Os testes também rodam automaticamente no GitHub Actions a cada push, em Python 3.10, 3.12 e 3.13. O esperado e o obtido de cada execução estão em [`testes/`](testes/).
 
@@ -68,9 +70,11 @@ Os testes também rodam automaticamente no GitHub Actions a cada push, em Python
 
 ```text
 .
-├── classificar.py          # programa de classificação (Python 3, sem IA)
-├── propostas.json          # os 7 registros conferidos, com a fonte de cada valor
-├── registro.txt            # IA usada, primeiro pedido, primeira resposta crua e testes
+├── resposta/               # ⭐ os 3 arquivos da entrega, iguais aos do zip
+│   ├── README.md           # resumo do resultado e das decisões para o avaliador
+│   ├── propostas.json      # os 7 registros conferidos, com a fonte de cada valor
+│   ├── classificar.py      # programa de classificação (Python 3, sem IA)
+│   └── registro.txt        # IA usada, primeiro pedido, primeira resposta crua e testes
 ├── RELATORIO.md            # explicação detalhada de cada etapa e decisão
 ├── etapa1/
 │   ├── pedido.txt          # pedido exato enviado à IA
@@ -84,7 +88,7 @@ Os testes também rodam automaticamente no GitHub Actions a cada push, em Python
 
 ## Uso de IA
 
-A IA foi usada na extração dos dados (Etapa 1) e como apoio na escrita do código, como o desafio permite. Todos os valores foram conferidos manualmente e a lógica do programa foi revisada contra as regras. O `classificar.py` não faz nenhuma chamada a IA.
+A IA foi usada na extração dos dados (Etapa 1) e como apoio na escrita do código, como o desafio permite. Todos os valores foram conferidos manualmente e a lógica do programa foi revisada contra as regras. O `resposta/classificar.py` não faz nenhuma chamada a IA.
 
 ## Autor
 

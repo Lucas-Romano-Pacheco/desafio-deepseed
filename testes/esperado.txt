@@ -8,6 +8,6 @@ Teste 2 (python classificar.py --testar)
             zero como valor, null em cada campo, desempates, código repetido e número entre aspas).
   Obtido: 8 de 8 testes passaram.
 
-Extra (python classificar.py testes/teste_limites.json)
+Extra (python resposta/classificar.py testes/teste_limites.json)
   Esperado: aprovadas M, S, P. Fora: Q por custo, R por prazo, T por custo null, U pelos dois limites.
   Obtido: igual ao esperado.

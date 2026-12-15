@@ -38,7 +38,7 @@ Propostas fora da classificação:
 
 8 de 8 testes passaram.
 
-== Extra: python classificar.py testes/teste_limites.json
+== Extra: python resposta/classificar.py testes/teste_limites.json
 Propostas aprovadas (em ordem):
   1. M | custo R$ 0,00 | prazo 3 dias úteis | 40 pessoas
   2. S | custo R$ 0,00 | prazo 0 dias úteis | 40 pessoas

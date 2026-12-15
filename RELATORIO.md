@@ -8,9 +8,9 @@ O trabalho seguiu as três etapas do desafio. Primeiro usei uma IA para extrair 
 
 | Arquivo | O que contém |
 | --- | --- |
-| `propostas.json` | Os sete registros conferidos, com a fonte de cada valor |
-| `classificar.py` | O programa em Python 3 que lê o JSON e classifica as propostas |
-| `registro.txt` | A IA usada, o primeiro pedido, a primeira resposta sem alterações e os testes |
+| `resposta/propostas.json` | Os sete registros conferidos, com a fonte de cada valor |
+| `resposta/classificar.py` | O programa em Python 3 que lê o JSON e classifica as propostas |
+| `resposta/registro.txt` | A IA usada, o primeiro pedido, a primeira resposta sem alterações e os testes |
 
 ## Etapa 1: extração dos dados com IA
 
